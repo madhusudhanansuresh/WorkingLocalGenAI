@@ -1,0 +1,73 @@
+.inputContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.inputRow {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 8px;
+}
+
+.inputBox {
+    flex: 1;
+    border: none;
+    font-size: 16px;
+    outline: none;
+    padding: 24px 20px;
+}
+
+.sendButton {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 0 8px;
+    color: #d71920; /* Match AltaLink red if needed */
+}
+
+.sendArrow {
+    font-weight: bold;
+}
+
+.filePreviewRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    padding-left: 8px;
+}
+
+.fileItem {
+    background-color: #f3f3f3;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.removeFileBtn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+.chatRoot {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* or calc(100vh - header) if needed */
+}
+
+.chatContainer {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}

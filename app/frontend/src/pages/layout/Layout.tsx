@@ -1,0 +1,105 @@
+import { useState, useEffect, useRef, RefObject } from "react";
+import { NavLink, Link, Outlet } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import styles from "./Layout.module.css";
+import { IconButton } from "@fluentui/react";
+
+const Layout = () => {
+    const { t } = useTranslation();
+    const [menuOpen, setMenuOpen] = useState(false);
+    const menuRef: RefObject<HTMLDivElement> = useRef(null);
+
+    const toggleMenu = () => {
+        setMenuOpen(!menuOpen);
+    };
+
+    const handleClickOutside = (event: MouseEvent) => {
+        if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+            setMenuOpen(false);
+        }
+    };
+
+    useEffect(() => {
+        if (menuOpen) {
+            document.addEventListener("mousedown", handleClickOutside);
+        } else {
+            document.removeEventListener("mousedown", handleClickOutside);
+        }
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, [menuOpen]);
+
+    const handleLogout = () => {
+        window.location.href = "/.auth/logout";
+    };
+
+    return (
+        <div className={styles.layout}>
+            <header className={styles.header} role={"banner"}>
+                <div className={styles.headerContainer} ref={menuRef}>
+                    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                    <Link to="/" className={styles.headerTitleContainer}>
+                        <h3 className={styles.headerTitle}>{t("headerTitle")}</h3>
+                    </Link>
+                    <nav>
+                        <ul className={`${styles.headerNavList} ${menuOpen ? styles.show : ""}`}>
+                            <li style={{ height: "40px" }}></li>
+                            <li>
+                                <NavLink
+                                    to="/"
+                                    className={({ isActive }) => (isActive ? styles.headerNavPageLinkActive : styles.headerNavPageLink)}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    {t("chat")}
+                                </NavLink>
+                            </li>
+                            <li>
+                                <NavLink
+                                    to="/lookup"
+                                    className={({ isActive }) => (isActive ? styles.headerNavPageLinkActive : styles.headerNavPageLink)}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    {t("Lookup")}
+                                </NavLink>
+                            </li>
+                            <li>
+                                <NavLink
+                                    to="/manage"
+                                    className={({ isActive }) => (isActive ? styles.headerNavPageLinkActive : styles.headerNavPageLink)}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    {t("admin")}
+                                </NavLink>
+                            </li>
+                            <li>
+                                <NavLink
+                                    to="/help"
+                                    className={({ isActive }) => (isActive ? styles.headerNavPageLinkActive : styles.headerNavPageLink)}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    {t("help")}
+                                </NavLink>
+                            </li>
+                        </ul>
+                    </nav>
+                    <button className={styles.logoutButton} onClick={handleLogout}>
+                        {t("logout")}
+                    </button>
+                    <div className={styles.loginMenuContainer}>
+                        <IconButton
+                            iconProps={{ iconName: "GlobalNavButton" }}
+                            className={styles.menuToggle}
+                            onClick={toggleMenu}
+                            ariaLabel={t("labels.toggleMenu")}
+                        />
+                    </div>
+                </div>
+            </header>
+
+            <Outlet />
+        </div>
+    );
+};
+
+export default Layout;
